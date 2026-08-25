@@ -1,0 +1,14 @@
+services:
+  api:
+    build: .
+    container_name: fastapi-user-files
+    ports:
+      - "8080:8000"
+    environment:
+      # Persist the SQLite DB inside the mounted data volume.
+      DATABASE_URL: "sqlite:////app/data/app.db"
+    volumes:
+      # Persist uploaded files and the database outside the container.
+      - ./uploads:/app/uploads
+      - ./data:/app/data
+    restart: unless-stopped
